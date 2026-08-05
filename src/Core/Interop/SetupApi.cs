@@ -8,10 +8,12 @@ internal static partial class SetupApi
 {
     internal static readonly Guid GuidDevClassDiskDrive = new("4d36e967-e325-11ce-bfc1-08002be10318");
     internal static readonly Guid GuidDevClassVolume = new("71a27cdd-812a-11d0-bec7-08002be2092f");
+    internal static readonly Guid GuidDevInterfaceDisk = new("53f56307-b6bf-11d0-94f2-00a0c91efb8b"); // GUID_DEVINTERFACE_DISK
 
     // Flags for SetupDiGetClassDevs
     internal const uint DIGCF_PRESENT = 0x00000002;
     internal const uint DIGCF_ALLCLASSES = 0x00000004;
+    internal const uint DIGCF_DEVICEINTERFACE = 0x00000010;
 
     // Registry property ids
     internal const uint SPDRP_DEVICEDESC = 0x00000000;
@@ -58,6 +60,23 @@ internal static partial class SetupApi
         StringBuilder deviceInstanceId,
         uint deviceInstanceIdSize,
         out uint requiredSize);
+
+    [DllImport("setupapi.dll", SetLastError = true)]
+    internal static extern bool SetupDiEnumDeviceInterfaces(
+        IntPtr deviceInfoSet,
+        IntPtr deviceInfoData,
+        ref Guid interfaceClassGuid,
+        uint memberIndex,
+        ref SP_DEVICE_INTERFACE_DATA deviceInterfaceData);
+
+    [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    internal static extern bool SetupDiGetDeviceInterfaceDetailW(
+        IntPtr deviceInfoSet,
+        ref SP_DEVICE_INTERFACE_DATA deviceInterfaceData,
+        byte[]? deviceInterfaceDetailData,
+        uint deviceInterfaceDetailDataSize,
+        out uint requiredSize,
+        IntPtr deviceInfoData);
 
     [DllImport("setupapi.dll", SetLastError = true)]
     internal static extern bool SetupDiSetClassInstallParamsW(
@@ -118,6 +137,18 @@ internal struct SP_DEVINFO_DATA
     public IntPtr Reserved;
 
     public static SP_DEVINFO_DATA New() => new() { cbSize = (uint)Marshal.SizeOf<SP_DEVINFO_DATA>() };
+}
+
+/// <summary>SP_DEVICE_INTERFACE_DATA — an enumerated device interface. Layout matches the SDK header.</summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct SP_DEVICE_INTERFACE_DATA
+{
+    public uint cbSize;
+    public Guid InterfaceClassGuid;
+    public uint Flags;
+    public IntPtr Reserved;
+
+    public static SP_DEVICE_INTERFACE_DATA New() => new() { cbSize = (uint)Marshal.SizeOf<SP_DEVICE_INTERFACE_DATA>() };
 }
 
 /// <summary>SP_CLASSINSTALL_HEADER — prefix of every class-install parameter block.</summary>

@@ -37,6 +37,12 @@ public static class DriveCatalog
                     var (b, rem) = DeviceInfo.QueryBus(h);
                     bus = b;
                     removable |= rem;
+                    // Win32's RemovableMedia flag stays false for USB *external hard
+                    // disks* (Windows reports them DRIVE_FIXED), even though they are
+                    // safely ejectable. A drive on a removable-capable bus (USB/eSATA)
+                    // is removable too, so the UI lists only genuinely fixed disks (C:)
+                    // as non-removable.
+                    removable |= bus is DriveBusType.Usb or DriveBusType.ESata;
                     devNum = DeviceInfo.GetDeviceNumber(h);
                 }
                 finally { Kernel32.CloseHandle(h); }
