@@ -25,8 +25,15 @@ touched. Level 4 is the user's explicit, opt-in exception.
 
 ## GUI
 
-Run `publish/gui/HardDriveUnmounter.exe`. Launches elevated (UAC). Lists your drives; select one and
-press **Safe Eject**, **Force Unmount (L3)**, or **Kill blockers (L4)**.
+Run `publish/gui/HardDriveUnmounter.exe`. Launches elevated (UAC). A WPF app with:
+
+- A drive list (letter, label, bus, busy/eligibility chips) — dimmed rows are not ejectable.
+- A details pane: file system, bus, device number, volume GUID, mount point, and *why* a drive is
+  refused when it isn't a valid target.
+- **Who's using it** — the processes holding the selected drive open, with PIDs.
+- The escalation buttons: **Safe Eject**, **Unmount**, **Force Unmount (L3)**, **Kill blockers (L4)**.
+  Eject runs in the background, so the window never freezes; L3/L4 still ask first.
+- Dark/light theme that follows the Windows app theme automatically.
 
 ## CLI
 
@@ -47,7 +54,7 @@ Exit codes: `0` ok · `1` failed · `2` busy · `3` cancelled · `4` refused / n
 ```
 dotnet build HardDriveUnmounter.sln
 dotnet test tests/Core.Tests
-dotnet publish src/Gui  -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/gui
+dotnet publish src/Gui  -c Release -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/gui
 dotnet publish src/Cli  -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/cli
 ```
 
@@ -65,7 +72,7 @@ dotnet publish src/Cli  -r win-x64 --self-contained -p:PublishSingleFile=true -o
 src/Core   # Win32 P/Invoke + danger-safe core: DriveCatalog, AdmissionPolicy, BusyDetector,
            #   VolumeUnmounter, DeviceRemover, ProcessKiller, DriveEjector
 src/Cli    # console entrypoint
-src/Gui    # WinForms wrapper over the same Core
+src/Gui    # WPF wrapper over the same Core
 tests      # xunit unit tests for the safety-critical logic
 ```
 

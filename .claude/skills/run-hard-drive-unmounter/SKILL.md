@@ -4,7 +4,7 @@ description: Build, test, and run Hard Drive Unmounter. Use when asked to build 
 ---
 
 A Windows-only .NET 9 tool that force-ejects removable/USB drives stuck in use. Ships as a
-WinForms GUI **and** a CLI, both driven by the same `src/Core` engine. This is a Windows host with
+WPF GUI **and** a CLI, both driven by the same `src/Core` engine. This is a Windows host with
 the .NET 9 SDK installed; run everything from the **repo root**
 (`C:\Users\Temp\Desktop\Projects\claude-projects\hard-drive-unmounter`).
 
@@ -68,11 +68,11 @@ Exit codes: `0` ok · `1` failed · `2` busy · `3` cancelled · `4` refused / n
 ## Run (human path)
 
 ```bash
-dotnet run --project src/Gui                                  # dev — opens the WinForms window
+dotnet run --project src/Gui                                  # dev — opens the WPF window
 publish/gui/HardDriveUnmounter.exe                            # published binary (elevated, UAC prompt)
 ```
 
-The GUI is interactive-only (WinForms). An agent shell cannot drive it or screenshot it; there is no
+The GUI is interactive-only (WPF). An agent shell cannot drive it or screenshot it; there is no
 headless/screenshot path. It launches with a `requireAdministrator` manifest, so expect a UAC prompt
 (an unelevated agent shell will see the prompt, not the window).
 

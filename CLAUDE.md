@@ -3,7 +3,7 @@
 ## What this is
 
 A Windows utility that **force-ejects removable/USB drives stuck in use** — when a background
-process holds the volume open and "Safely Remove Hardware" refuses. Ships as a WinForms GUI **and**
+process holds the volume open and "Safely Remove Hardware" refuses. Ships as a WPF GUI **and**
 a CLI, both driven by one shared core engine.
 
 ## Commands
@@ -27,7 +27,7 @@ manifest and prompts UAC on launch. The CLI (`publish/cli/hdu.exe`) runs asInvok
 ```
 src/Core   # net9.0 classlib — all logic + Win32 P/Invoke. This is where real work happens.
 src/Cli    # console entrypoint; parse args, map exit codes, print prompts
-src/Gui    # WinForms wrapper; same DriveEjector as the CLI
+src/Gui    # WPF wrapper; same DriveEjector as the CLI
 tests      # xunit for the safety-critical pure logic (AdmissionPolicy, DriveCatalog, models)
 ```
 
