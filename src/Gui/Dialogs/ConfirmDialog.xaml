@@ -1,0 +1,41 @@
+<Window x:Class="HardDriveUnmounter.Gui.Dialogs.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hard Drive Unmounter"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="{DynamicResource SurfaceBrush}">
+    <Border Background="{DynamicResource SurfaceBrush}" Padding="22,18">
+        <StackPanel Width="440">
+            <TextBlock x:Name="Heading" FontSize="16" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextBrush}"/>
+            <TextBlock x:Name="Message" Margin="0,12,0,0" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextBrush}"/>
+            <ItemsControl x:Name="BlockerList" Margin="14,12,0,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Margin="0,2" Foreground="{DynamicResource TextBrush}">
+                            <Run Text="• " Foreground="{DynamicResource WarningBrush}"/>
+                            <Run Text="{Binding Name, Mode=OneWay}"/>
+                            <Run Text=" (PID " Foreground="{DynamicResource TextMutedBrush}"/>
+                            <Run Text="{Binding ProcessId, Mode=OneWay}" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <Run Text=")" Foreground="{DynamicResource TextMutedBrush}"/>
+                        </TextBlock>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="WarningText" Margin="0,14,0,0" TextWrapping="Wrap"
+                       Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Width="96"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="OnCancel"/>
+                <Button x:Name="ConfirmButton" Content="Confirm" IsDefault="True" Width="136"
+                        Margin="10,0,0,0"
+                        Click="OnConfirm"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
